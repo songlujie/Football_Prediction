@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>竞彩关注值看板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">竞彩数据站</p>
+          <div class="title-row">
+            <h1>竞彩关注值看板</h1>
+            <span class="inline-help">
+              ?
+              <span class="help-popover">关注值 = 赔率 × 支持率。比如 1.79 × 66% = 1.1814。主任视角下，关注值超过 1 不推荐购买。</span>
+            </span>
+          </div>
+          <p class="hero-text">只看当前期，优先给出主任视角下能不能买的结论。</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="countdown-badge">
+            <span>自动刷新</span>
+            <strong id="refreshCountdown">60s</strong>
+          </div>
+          <a class="nav-link-btn" href="/archive.html">查看往期数据</a>
+          <button id="refreshBtn">立即刷新</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="utility-shell">
+          <section class="overview-strip">
+            <div class="overview-card accent">
+              <span>当前期</span>
+              <strong id="currentBusinessDate">--</strong>
+            </div>
+            <div class="overview-card">
+              <span>比赛场次</span>
+              <strong id="matchCount">--</strong>
+            </div>
+            <div class="overview-card">
+              <span>数据更新时间</span>
+              <strong id="sourceUpdatedAt">--</strong>
+            </div>
+            <div class="overview-card">
+              <span>抓取时间</span>
+              <strong id="fetchedAt">--</strong>
+            </div>
+          </section>
+
+          <section class="market-tabs-panel">
+            <div class="market-tabs-head">
+              <div>
+                <p class="section-kicker">玩法分区</p>
+                <h2>玩法面板</h2>
+              </div>
+              <p class="section-note">顺序对齐体彩官网。支持率当前稳定覆盖胜平负与让球胜平负，其余玩法先展示实时赔率与热门项。</p>
+            </div>
+            <div id="marketTabs" class="market-tabs"></div>
+          </section>
+        </section>
+
+        <section class="hero-feed">
+          <div id="featuredPick" class="featured-pick"></div>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel top-picks-panel">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">重点关注</p>
+                <h2 id="topPicksTitle">可买排序榜</h2>
+              </div>
+              <p id="topPicksNote" class="section-note">只展示关注值不超过 1 的项，并按接近 1 的程度排序</p>
+            </div>
+            <div id="topPicks" class="top-picks"></div>
+          </section>
+
+          <section class="panel matches-panel">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">比赛列表</p>
+                <h2>当前期比赛</h2>
+              </div>
+              <p class="section-note">首页只展示当前期，往期已移到单独页面。页面仅做数据排序展示，不构成投注建议。</p>
+            </div>
+            <div id="matches" class="match-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="topPickTemplate">
+      <article class="pick-card">
+        <div class="pick-rank"></div>
+        <div class="pick-body">
+          <div class="pick-meta"></div>
+          <h3></h3>
+          <p class="pick-choice"></p>
+        </div>
+        <div class="score-badge"></div>
+      </article>
+    </template>
+
+    <template id="matchTemplate">
+      <article class="match-card">
+        <div class="match-card-head">
+          <div>
+            <p class="match-meta"></p>
+            <h3 class="match-title"></h3>
+          </div>
+          <div class="tag-row"></div>
+        </div>
+        <div class="match-summary-row"></div>
+        <div class="match-topline"></div>
+        <p class="match-remark"></p>
+        <div class="match-detail-toggle-row">
+          <button class="match-collapse-toggle" type="button">展开详情</button>
+        </div>
+        <div class="match-detail">
+          <div class="market-list"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
